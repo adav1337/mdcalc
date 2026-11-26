@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Name[ru]=Калькулятор
+GenericName=Calculator
+GenericName[ru]=Калькулятор
+Comment=Material 3 Expressive calculator
+Comment[ru]=Калькулятор в стиле Material 3 Expressive
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/mdcalc
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;Qt;
+Keywords=calc;calculator;math;калькулятор;
+StartupWMClass=mdcalc
+X-KDE-Shortcuts=Calculator
