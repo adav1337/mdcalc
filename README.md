@@ -1,18 +1,18 @@
 # mdcalc
 
-Калькулятор для Linux в стиле Material 3 Expressive. Написан на Qt Quick.
+A Material 3 Expressive calculator for Linux, built with Qt Quick.
 
 ![mdcalc](docs/screenshot.png)
 
-- Кнопки меняют форму при нажатии.
-- Ответ виден ещё до «=».
-- Корень, степень, факториал, π и e открываются кнопкой ƒx.
-- Цвета берутся из темы [caelestia](https://github.com/caelestia-dots/shell), если она установлена.
-- Управляется с клавиатуры: Enter, Backspace, Esc, Ctrl+C / Ctrl+V.
+- Keys change shape when pressed.
+- The result shows up as you type.
+- √, power, factorial, π and e sit behind the ƒx button.
+- Colors come from the [caelestia](https://github.com/caelestia-dots/shell) theme when it is installed.
+- Works from the keyboard: Enter, Backspace, Esc, Ctrl+C / Ctrl+V.
 
-## Установка
+## Install
 
-Нужны Qt 6.7+ и CMake.
+Requires Qt 6.7+ and CMake.
 
 ```sh
 git clone https://github.com/adav1337/mdcalc.git
@@ -20,14 +20,14 @@ cd mdcalc
 ./install.sh
 ```
 
-Программа ставится в `~/.local` и появляется в меню. В KDE она открывается клавишей калькулятора. Удалить: `./uninstall.sh`.
+It installs to `~/.local` and appears in the app menu. On KDE it opens with the calculator key. To remove it, run `./uninstall.sh`.
 
-Свою цветовую схему M3 можно передать через переменную `MDCALC_SCHEME` (JSON в формате caelestia).
+To use your own M3 color scheme, point `MDCALC_SCHEME` at a JSON file in the caelestia format.
 
-## English
+## На русском
 
-A Material 3 Expressive calculator for Linux, built with Qt Quick. Requires Qt 6.7+ and CMake. Install with `./install.sh`.
+Калькулятор для Linux в стиле Material 3 Expressive. Для сборки нужны Qt 6.7+ и CMake, установка: `./install.sh`.
 
-## Лицензия
+## License
 
-Код распространяется по лицензии MIT. Шрифт Google Sans Flex — по SIL OFL 1.1 (`fonts/OFL.txt`).
+The code is MIT. The Google Sans Flex font is under SIL OFL 1.1 (`fonts/OFL.txt`).

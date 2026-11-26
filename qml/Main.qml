@@ -15,7 +15,7 @@ Window {
            | Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint
     visible: true
     readonly property bool ru: Qt.locale().name.startsWith("ru")
-    title: ru ? "Калькулятор" : "Calculator"
+    title: "mdcalc"
     color: c.surface
 
     FontLoader { id: sans; source: Qt.resolvedUrl("GoogleSansFlex.ttf") }
