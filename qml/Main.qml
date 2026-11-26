@@ -323,7 +323,7 @@ Window {
     // ───────────── Интерфейс ─────────────
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 12
+        anchors.margins: 6
         spacing: 8
 
         // верхняя строка: переключатель научных функций
@@ -474,7 +474,7 @@ Window {
         Rectangle {
             id: pad
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.min(win.height - 24 - 48 - 8 - 124, 460)
+            Layout.preferredHeight: Math.min(win.height - 12 - 48 - 8 - 124, 460)
             radius: 28
             color: c.surfaceContainer
 
@@ -492,8 +492,8 @@ Window {
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 12
-                spacing: 6
+                anchors.margins: 8
+                spacing: 4
 
                 // научный ряд
                 RowLayout {
@@ -504,7 +504,7 @@ Window {
                     Layout.fillHeight: false
                     opacity: win.sci ? 1 : 0
                     visible: Layout.preferredHeight > 1
-                    spacing: 6
+                    spacing: 4
                     Behavior on Layout.preferredHeight { SpringAnimation { spring: 4; damping: 0.4; epsilon: 0.3 } }
                     Behavior on opacity { NumberAnimation { duration: 150 } }
 
@@ -528,8 +528,8 @@ Window {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     columns: 4
-                    rowSpacing: 6
-                    columnSpacing: 6
+                    rowSpacing: 4
+                    columnSpacing: 4
 
                     Repeater {
                         // [клавиша, подпись, иконка, тип, имя для скринридера]
