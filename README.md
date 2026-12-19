@@ -7,7 +7,7 @@ A Material 3 Expressive calculator for Linux, built with Qt Quick.
 - Keys change shape when pressed.
 - The result shows up as you type.
 - √, power, factorial, π and e sit behind the ƒx button.
-- Colors come from the [caelestia](https://github.com/caelestia-dots/shell) theme when it is installed.
+- Colors come from the [caelestia](https://github.com/caelestia-dots/shell) or [illogical-impulse](https://github.com/end-4/dots-hyprland) (quickshell) theme when it is installed. If both are present, the most recently updated one wins.
 - Works from the keyboard: Enter, Backspace, Esc, Ctrl+C / Ctrl+V.
 
 ## Install
@@ -22,7 +22,7 @@ cd mdcalc
 
 It installs to `~/.local` and appears in the app menu. On KDE it opens with the calculator key. To remove it, run `./uninstall.sh`.
 
-To use your own M3 color scheme, point `MDCALC_SCHEME` at a JSON file in the caelestia format.
+To use your own M3 color scheme, point `MDCALC_SCHEME` at a JSON file in the caelestia format or a flat illogical-impulse `colors.json`.
 
 ## На русском
 

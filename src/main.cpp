@@ -1,5 +1,6 @@
 // mdcalc — калькулятор в стиле Material 3 Expressive.
 // Лаунчер задаёт app_id/иконку окна и грузит интерфейс из вшитых ресурсов.
+#include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
@@ -18,11 +19,26 @@ int main(int argc, char *argv[])
     app.setDesktopFileName("mdcalc");
     app.setWindowIcon(QIcon::fromTheme("accessories-calculator"));
 
-    // Цветовая схема M3 (JSON с объектом "colours"): $MDCALC_SCHEME или схема caelestia.
-    // Если файла нет — используются встроенные цвета.
+    // Цветовая схема M3 (JSON): $MDCALC_SCHEME, иначе схема caelestia или illogical-impulse
+    // (quickshell) — берётся та, что обновлялась позже. Если файлов нет — встроенные цвета.
     QString scheme = qEnvironmentVariable("MDCALC_SCHEME");
-    if (scheme.isEmpty())
-        scheme = QDir::homePath() + "/.local/state/caelestia/scheme.json";
+    if (scheme.isEmpty()) {
+        QString state = qEnvironmentVariable("XDG_STATE_HOME");
+        if (state.isEmpty())
+            state = QDir::homePath() + "/.local/state";
+        const QStringList candidates = {
+            state + "/caelestia/scheme.json",
+            state + "/quickshell/user/generated/colors.json", // illogical-impulse
+        };
+        QDateTime newest;
+        for (const QString &path : candidates) {
+            const QFileInfo fi(path);
+            if (fi.exists() && (newest.isNull() || fi.lastModified() > newest)) {
+                newest = fi.lastModified();
+                scheme = path;
+            }
+        }
+    }
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("schemePath", QFileInfo::exists(scheme) ? scheme : QString());

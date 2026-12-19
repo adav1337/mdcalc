@@ -21,7 +21,7 @@ Window {
     FontLoader { id: sans; source: Qt.resolvedUrl("GoogleSansFlex.ttf") }
     readonly property string ff: sans.status === FontLoader.Ready ? sans.name : "Rubik"
 
-    // ───────────── Цвета: роли M3 из текущей схемы caelestia ─────────────
+    // ───────────── Цвета: роли M3 из текущей схемы (caelestia / illogical-impulse) ─────────────
     QtObject {
         id: c
         property color surface: "#0a0f0f"
@@ -51,9 +51,16 @@ Window {
             if (x.readyState !== XMLHttpRequest.DONE || !x.responseText || x.responseText === schemeRaw) return
             schemeRaw = x.responseText
             try {
-                const s = JSON.parse(x.responseText).colours
-                for (const k in s)
-                    { const n = k.startsWith("on") ? "ink" + k.slice(2) : k; if (c.hasOwnProperty(n)) c[n] = "#" + s[k] }
+                // caelestia: {"colours": {"onSurface": "dce8e6"}}
+                // illogical-impulse: {"on_surface": "#dce8e6"} (плоский JSON, snake_case)
+                const j = JSON.parse(x.responseText)
+                const s = j.colours || j
+                for (const k in s) {
+                    const camel = k.replace(/_([a-z])/g, (m, ch) => ch.toUpperCase())
+                    const n = /^on[A-Z]/.test(camel) ? "ink" + camel.slice(2) : camel
+                    const v = String(s[k]).replace(/^#/, "")
+                    if (c.hasOwnProperty(n) && /^[0-9a-fA-F]{6,8}$/.test(v)) c[n] = "#" + v
+                }
             } catch (e) {}
         }
         if (typeof schemePath === "undefined") return
